@@ -31,7 +31,7 @@ logging.getLogger("uvicorn.access").addFilter(_StatusFilter())
 
 app = FastAPI(
     title="Modly API",
-    version="0.3.2",
+    version="0.3.3",
     lifespan=lifespan,
 )
 
@@ -55,6 +55,8 @@ app.include_router(workflow_runs.router,   prefix="/workflow-runs")
 @app.get("/workspace/{full_path:path}")
 async def serve_workspace_file(full_path: str):
     import services.generator_registry as reg
+import utils.transport
+import utils.session
     file_path = reg.WORKSPACE_DIR / full_path
     if not file_path.exists() or not file_path.is_file():
         raise HTTPException(status_code=404, detail="File not found")
